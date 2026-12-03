@@ -14,13 +14,19 @@
           />
 
           <network-activity-action v-bind="$attrs" />
+          <network-assets-header v-if="!isLoading && assets.length > 0" />
+          <network-assets-error
+            v-if="isFetchError"
+            :update-assets="updateAssets"
+          />
           <network-assets-item
             v-for="(item, index) in assets"
             :key="index"
             :token="item"
             :network="network"
             @update:tokens="updateAssets"
-          ></network-assets-item>
+            v-bind="$attrs"
+          />
           <div
             v-show="network.customTokens && assets.length !== 0"
             class="network-assets__add-token"
@@ -36,14 +42,14 @@
         </div>
       </custom-scrollbar>
 
-      <network-assets-loading v-if="isLoading"></network-assets-loading>
+      <network-assets-loading v-if="isLoading" />
 
       <deposit
         v-if="!!props.accountInfo.selectedAccount"
         :account="props.accountInfo.selectedAccount"
         :show-deposit="showDeposit"
         :network="network"
-        :toggle="toggleDeposit"
+        @toggle:deposit="toggleDeposit"
       />
     </div>
 
@@ -70,7 +76,9 @@ import { useRoute } from 'vue-router';
 import NetworkActivityTotal from '../network-activity/components/network-activity-total.vue';
 import NetworkActivityAction from '../network-activity/components/network-activity-action.vue';
 import NetworkAssetsItem from './components/network-assets-item.vue';
+import NetworkAssetsHeader from './components/network-assets-header.vue';
 import NetworkAssetsLoading from './components/network-assets-loading.vue';
+import NetworkAssetsError from './components/network-assets-error.vue';
 import CustomScrollbar from '@action/components/custom-scrollbar/index.vue';
 import {computed, onMounted, onUnmounted, type PropType, ref, watch} from 'vue';
 import type { AssetsType } from '@/types/provider';
@@ -111,6 +119,7 @@ const assets = ref<AssetsType[]>([]);
 const isLoading = ref(false);
 const cryptoAmount = ref<string>('0.00');
 const fiatAmount = ref<string>('~');
+const isFetchError = ref(false);
 
 const selected: string = route.params.id as string;
 

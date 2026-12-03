@@ -6,15 +6,23 @@ import {
   toRpcSig,
 } from "@ethereumjs/util";
 import { mnemonicToSeed } from "bip39";
-import { Errors, SignerInterface, KeyPair } from "@enkryptcom/types";
+import {
+  Errors,
+  SignerInterface,
+  KeyPair,
+  MnemonicWithExtraWord,
+} from "@enkryptcom/types";
 import { hexToBuffer, bufferToHex } from "@enkryptcom/utils";
 import HDkey from "hdkey";
 import { converters } from "@tolar/web3-plugin-tolar";
 
 
 export class TolarSigner implements SignerInterface {
-  async generate(mnemonic: string, derivationPath = ""): Promise<KeyPair> {
-    const seed = await mnemonicToSeed(mnemonic);
+  async generate(
+    mnemonic: MnemonicWithExtraWord,
+    derivationPath = "",
+  ): Promise<KeyPair> {
+    const seed = await mnemonicToSeed(mnemonic.mnemonic, mnemonic.extraWord);
     const hdkey = HDkey.fromMasterSeed(seed);
     const key = hdkey.derive(derivationPath);
 

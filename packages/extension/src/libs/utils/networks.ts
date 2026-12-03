@@ -16,6 +16,8 @@ import Solana from '@/providers/solana/networks/solana';
 import Tolar from "@/providers/tolar/networks/tolar-mainnet";
 import {CustomTolarNetwork} from "@/providers/tolar/networks/custom-tolar-network.ts";
 import { TolarNetwork } from '@/providers/tolar/types/tolar-network.ts';
+import MassaNetworks from '@/providers/massa/networks';
+import Massa from '@/providers/massa/networks/mainnet';
 
 const providerNetworks: Record<ProviderName, Record<string, BaseNetwork>> = {
   [ProviderName.ethereum]: EthereumNetworks,
@@ -24,6 +26,7 @@ const providerNetworks: Record<ProviderName, Record<string, BaseNetwork>> = {
   [ProviderName.kadena]: KadenaNetworks,
   [ProviderName.solana]: SolanaNetworks,
   [ProviderName.tolar]: TolarNetworks,
+  [ProviderName.massa]: MassaNetworks,
   [ProviderName.enkrypt]: {},
 };
 
@@ -71,6 +74,7 @@ const DEFAULT_BTC_NETWORK_NAME = NetworkNames.Bitcoin;
 const DEFAULT_KADENA_NETWORK_NAME = NetworkNames.Kadena;
 const DEFAULT_SOLANA_NETWORK_NAME = NetworkNames.Solana;
 const DEFAULT_TOLAR_NETWORK_NAME = NetworkNames.Tolar;
+const DEFAULT_MASSA_NETWORK_NAME = NetworkNames.Massa;
 
 const DEFAULT_EVM_NETWORK = Ethereum;
 const DEFAULT_SUBSTRATE_NETWORK = Polkadot;
@@ -78,17 +82,20 @@ const DEFAULT_BTC_NETWORK = Bitcoin;
 const DEFAULT_KADENA_NETWORK = Kadena;
 const DEFAULT_SOLANA_NETWORK = Solana;
 const DEFAULT_TOLAR_NETWORK = Tolar;
+const DEFAULT_MASSA_NETWORK = Massa;
 
 const POPULAR_NAMES = [
   NetworkNames.Tolar,
   NetworkNames.Bitcoin,
   NetworkNames.Ethereum,
+  NetworkNames.Solana,
+  NetworkNames.Massa,
   NetworkNames.Matic,
   NetworkNames.Polkadot,
   NetworkNames.Binance,
   NetworkNames.Rootstock,
   NetworkNames.Optimism,
-  NetworkNames.Kadena,
+  NetworkNames.Arbitrum,
 ];
 export {
   getAllNetworks,
@@ -108,4 +115,6 @@ export {
   DEFAULT_SOLANA_NETWORK_NAME,
   DEFAULT_TOLAR_NETWORK,
   DEFAULT_TOLAR_NETWORK_NAME,
+  DEFAULT_MASSA_NETWORK,
+  DEFAULT_MASSA_NETWORK_NAME,
 };

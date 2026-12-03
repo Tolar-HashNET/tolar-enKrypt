@@ -49,6 +49,7 @@ class BackgroundHandler {
       [ProviderName.kadena]: {},
       [ProviderName.solana]: {},
       [ProviderName.tolar]: {},
+      [ProviderName.massa]: {},
     };
     this.#providers = Providers;
   }

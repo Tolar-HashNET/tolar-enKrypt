@@ -2,10 +2,7 @@ import MarketData from '@/libs/market-data';
 import Sparkline from '@/libs/sparkline';
 import { TokensState } from '@/libs/tokens-state';
 import { CustomErc20Token, TokenType } from '@/libs/tokens-state/types';
-import {
-  formatFiatValue,
-  formatFloatingPointValue,
-} from '@/libs/utils/number-formatter';
+import { formatFloatingPointValue } from '@/libs/utils/number-formatter';
 import { fromBase } from '@enkryptcom/utils';
 import { Activity } from '@/types/activity';
 import { BaseNetwork } from '@/types/base-network';
@@ -34,6 +31,7 @@ export interface EvmNetworkOptions {
   currencyNameLong: string;
   node: string;
   icon: string;
+  buyLink?: string | undefined;
   coingeckoID?: string;
   coingeckoPlatform?: CoingeckoPlatform;
   basePath?: string;
@@ -98,6 +96,7 @@ export class EvmNetwork extends BaseNetwork {
 
     baseOptions.customTokens = baseOptions.customTokens ?? true;
     super(baseOptions);
+    this.options = options;
 
     this.chainID = options.chainID;
     this.assetsInfoHandler = options.assetsInfoHandler;
@@ -149,15 +148,13 @@ export class EvmNetwork extends BaseNetwork {
         balancef: formatFloatingPointValue(fromBase(balance, this.decimals))
           .value,
         balanceUSD: nativeUsdBalance.toNumber(),
-        balanceUSDf: formatFiatValue(nativeUsdBalance.toString()).value,
+        balanceUSDf: nativeUsdBalance.toString(),
         value: nativeMarketData?.current_price?.toString() ?? '0',
-        valuef: formatFiatValue(
-          nativeMarketData?.current_price?.toString() ?? '0',
-        ).value,
+        valuef: nativeMarketData?.current_price?.toString() ?? '0',
         decimals: this.decimals,
         sparkline: nativeMarketData
           ? new Sparkline(nativeMarketData.sparkline_in_24h.price, 25)
-            .dataValues
+              .dataValues
           : '',
         priceChangePercentage:
           nativeMarketData?.price_change_percentage_24h_in_currency ?? 0,
@@ -210,7 +207,7 @@ export class EvmNetwork extends BaseNetwork {
               a.contract &&
               (token as CustomErc20Token).address &&
               a.contract.toLowerCase() ===
-              (token as CustomErc20Token).address.toLowerCase()
+                (token as CustomErc20Token).address.toLowerCase()
             ) {
               return false;
             }
@@ -267,11 +264,9 @@ export class EvmNetwork extends BaseNetwork {
           fromBase(token.balance ?? '0', token.decimals),
         ).times(marketInfo.current_price ?? 0);
         asset.balanceUSD = usdBalance.toNumber();
-        asset.balanceUSDf = formatFiatValue(usdBalance.toString()).value;
+        asset.balanceUSDf = usdBalance.toString();
         asset.value = marketInfo.current_price?.toString() ?? '0';
-        asset.valuef = formatFiatValue(
-          marketInfo.current_price?.toString() ?? '0',
-        ).value;
+        asset.valuef = marketInfo.current_price?.toString() ?? '0';
         asset.sparkline = new Sparkline(
           marketInfo.sparkline_in_24h.price,
           25,

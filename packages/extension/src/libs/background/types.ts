@@ -4,6 +4,7 @@ import type PolkadotProvider from '@/providers/polkadot';
 import type KadenaProvider from '@/providers/kadena';
 import SolanaProvider from '@/providers/solana';
 import TolarProvider from "@/providers/tolar";
+import MassaProvider from '@/providers/massa';
 
 export interface TabProviderType {
   [key: string]: Record<
@@ -14,6 +15,7 @@ export interface TabProviderType {
     | KadenaProvider
     | SolanaProvider
     | TolarProvider
+    | MassaProvider
   >;
 }
 export interface ProviderType {
@@ -23,7 +25,8 @@ export interface ProviderType {
     | typeof BitcoinProvider
     | typeof KadenaProvider
     | typeof SolanaProvider
-    | typeof TolarProvider;
+    | typeof TolarProvider
+    | typeof MassaProvider;
 }
 export interface ExternalMessageOptions {
   savePersistentEvents: boolean;

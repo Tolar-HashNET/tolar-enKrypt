@@ -2,18 +2,34 @@ import KeyRing from '@/libs/keyring/keyring';
 import EthereumNetworks from '@/providers/ethereum/networks';
 import PolkadotNetworks from '@/providers/polkadot/networks';
 import BitcoinNetworks from '@/providers/bitcoin/networks';
-import KadenaNetworks from '@/providers/kadena/networks';
 import SolanaNetworks from '@/providers/solana/networks';
+import KadenaNetworks from '@/providers/kadena/networks';
+import MassaNetworks from '@/providers/massa/networks';
 import TolarNetworks from "@/providers/tolar/networks";
 import { NetworkNames, WalletType } from '@enkryptcom/types';
 import { getAccountsByNetworkName } from '@/libs/utils/accounts';
 export const initAccounts = async (keyring: KeyRing) => {
-  const secp256k1btc = await getAccountsByNetworkName(NetworkNames.Bitcoin);
-  const secp256k1 = await getAccountsByNetworkName(NetworkNames.Ethereum);
-  const sr25519 = await getAccountsByNetworkName(NetworkNames.Polkadot);
-  const ed25519kda = await getAccountsByNetworkName(NetworkNames.Kadena);
-  const ed25519sol = await getAccountsByNetworkName(NetworkNames.Solana);
-  const secp256k1tol = await getAccountsByNetworkName(NetworkNames.Tolar);
+  const secp256k1btc = (
+    await getAccountsByNetworkName(NetworkNames.Bitcoin)
+  ).filter(acc => !acc.isTestWallet);
+  const secp256k1 = (
+    await getAccountsByNetworkName(NetworkNames.Ethereum)
+  ).filter(acc => !acc.isTestWallet);
+  const sr25519 = (
+    await getAccountsByNetworkName(NetworkNames.Polkadot)
+  ).filter(acc => !acc.isTestWallet);
+  const ed25519kda = (
+    await getAccountsByNetworkName(NetworkNames.Kadena)
+  ).filter(acc => !acc.isTestWallet);
+  const ed25519sol = (
+    await getAccountsByNetworkName(NetworkNames.Solana)
+  ).filter(acc => !acc.isTestWallet);
+  const ed25519massa = (
+    await getAccountsByNetworkName(NetworkNames.Massa)
+  ).filter(acc => !acc.isTestWallet);
+  const secp256k1tol = (
+    await getAccountsByNetworkName(NetworkNames.Tolar)
+  ).filter(acc => !acc.isTestWallet);
   if (secp256k1.length == 0)
     await keyring.saveNewAccount({
       basePath: EthereumNetworks.ethereum.basePath,
@@ -49,6 +65,13 @@ export const initAccounts = async (keyring: KeyRing) => {
       signerType: SolanaNetworks.solana.signer[0],
       walletType: WalletType.mnemonic,
     });
+  if (ed25519massa.length == 0)
+    await keyring.saveNewAccount({
+      basePath: MassaNetworks.Massa.basePath,
+      name: 'Massa Account 1',
+      signerType: MassaNetworks.Massa.signer[0],
+      walletType: WalletType.mnemonic,
+    });
   if (secp256k1tol.length == 0)
     await keyring.saveNewAccount({
       basePath: TolarNetworks.tolarMainnetNetwork.basePath,
@@ -57,10 +80,12 @@ export const initAccounts = async (keyring: KeyRing) => {
       walletType: WalletType.mnemonic,
     });
 };
-export const onboardInitializeWallets = async (
-  mnemonic: string,
-  password: string,
-): Promise<void> => {
+export const onboardInitializeWallets = async (options: {
+  mnemonic: string;
+  password: string;
+  extraWord?: string;
+}): Promise<void> => {
   const kr = new KeyRing();
-  await kr.init(mnemonic, password);
+  const { mnemonic, password, extraWord } = options;
+  await kr.init({ mnemonic, password, extraWord });
 };

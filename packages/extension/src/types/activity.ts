@@ -7,6 +7,7 @@ import {
 } from '@enkryptcom/swap';
 import { ICommandResult } from '@kadena/client';
 import type {RpcTxResponse} from "@tolar/web3-plugin-tolar";
+import { OperationStatus } from '@massalabs/massa-web3';
 
 interface BTCIns {
   address: string;
@@ -92,6 +93,8 @@ interface KadenaDBInfo {
   token: string;
 }
 
+type MassaRawInfo = OperationStatus;
+
 enum ActivityStatus {
   pending = 'pending',
   success = 'success',
@@ -126,14 +129,15 @@ interface Activity {
   status: ActivityStatus;
   type: ActivityType;
   rawInfo?:
-  | EthereumRawInfo
-  | SubstrateRawInfo
-  | SubscanExtrinsicInfo
-  | BTCRawInfo
-  | SwapRawInfo
-  | KadenaRawInfo
-  | SOLRawInfo
-  | TolarRawInfo;
+    | EthereumRawInfo
+    | SubstrateRawInfo
+    | SubscanExtrinsicInfo
+    | BTCRawInfo
+    | SwapRawInfo
+    | KadenaRawInfo
+    | SOLRawInfo
+    | TolarRawInfo
+    | MassaRawInfo;
 }
 
 export {
@@ -148,4 +152,5 @@ export {
   KadenaRawInfo,
   KadenaDBInfo,
   SOLRawInfo,
+  MassaRawInfo,
 };

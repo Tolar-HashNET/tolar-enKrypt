@@ -31,6 +31,7 @@ enum OtherErrors {
 
 enum KeyringErrors {
   MnemonicExists = "Mnemonic already exists",
+  ExtrawordExists = "Extraword already exists",
   NotInitialized = "Key ring not initialized",
   NoPassword = "No password set",
   AddressExists = "Address already exists",
@@ -50,6 +51,7 @@ enum SignerType {
   ed25519kda = "ed25519-kda", // kadena
   ed25519sol = "ed25519-sol", // solana
   secp256k1tol = "secp256k1-tol", // tolar
+  ed25519mas = "ed25519-mas", // massa
 }
 
 interface KeyRecordAdd {
@@ -72,6 +74,7 @@ interface HWwalletOptions {
 
 interface EnkryptAccount extends KeyRecord {
   isHardware: boolean;
+  isTestWallet?: boolean;
   HWOptions?: HWwalletOptions;
 }
 
@@ -91,6 +94,11 @@ interface KeyPairAdd extends KeyPair {
   signerType: SignerType;
 }
 
+interface MnemonicWithExtraWord {
+  mnemonic: string;
+  extraWord?: string;
+}
+
 interface SignerInterface {
   sign: (
     msgHash: string,
@@ -104,7 +112,7 @@ interface SignerInterface {
     options?: unknown,
   ) => Promise<boolean>;
   generate: (
-    mnemonic: string,
+    mnemonic: MnemonicWithExtraWord,
     path: string,
     options?: unknown,
   ) => Promise<KeyPair>;
@@ -195,4 +203,5 @@ export {
   EnkryptAccount,
   HWWalletAdd,
   KeyPairAdd,
+  MnemonicWithExtraWord,
 };

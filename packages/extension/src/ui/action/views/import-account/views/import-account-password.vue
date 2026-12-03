@@ -37,7 +37,7 @@ import { computed, PropType, ref } from 'vue';
 import ImportAccountHeader from '../components/import-account-header.vue';
 import BaseInput from '@action/components/base-input/index.vue';
 import BaseButton from '@action/components/base-button/index.vue';
-import Wallet, { thirdparty } from 'ethereumjs-wallet';
+import { Wallet, thirdparty } from '@ethereumjs/wallet';
 import type { KeyringPair$Json } from '@polkadot/keyring/types';
 import { BaseNetwork } from '@/types/base-network';
 import { ProviderName } from '@/types/provider';
@@ -138,7 +138,7 @@ const addEthAccount = async (addressFormatter: ((rawAddress: string) => string) 
       props.keystorePassword,
     );
 
-    const ethAddress = `0x${wallet.getAddress().toString('hex')}`;
+    const ethAddress = wallet.getAddressString();
     const newAddress = addressFormatter === null ? ethAddress : addressFormatter(ethAddress);
 
     if (await keyring.accountAlreadyAdded(newAddress)) {

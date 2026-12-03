@@ -134,7 +134,7 @@ import {EnkryptProviderEventMethods, ProviderName} from '@/types/provider';
 import {onClickOutside} from '@vueuse/core';
 import RateState from '@/libs/rate-state';
 import SwapLookingAnimation from '@action/icons/swap/swap-looking-animation.vue';
-import {trackBuyEvents, trackNetworkSelected} from '@/libs/metrics';
+import {trackBuyEvents, trackNetwork} from '@/libs/metrics';
 import {getLatestEnkryptVersion} from '@action/utils/browser';
 import {gt as semverGT} from 'semver';
 import {BuyEventType, NetworkChangeEvents} from '@/libs/metrics/types';
@@ -176,7 +176,7 @@ const currentVersion = __PACKAGE_VERSION__;
 const latestVersion = ref('');
 
 const setActiveNetworks = async () => {
-  const activeNetworkNames = await networksState.getActiveNetworkNames();
+  const activeNetworkNames = await networksState.getPinnedNetworkNames();
 
   const allNetworks = await getAllNetworks();
   const networksToShow: BaseNetwork[] = [];
@@ -273,7 +273,7 @@ const updateGradient = (newGradient: string) => {
     (appMenuRef.value as HTMLElement).style.background =
       `radial-gradient(137.35% 97% at 100% 50%, rgba(250, 250, 250, 0.94) 0%, rgba(250, 250, 250, 0.96) 28.91%, rgba(250, 250, 250, 0.98) 100%), linear-gradient(180deg, ${newGradient} 80%, #684CFF 100%)`;
 };
-const setNetwork = async (network: BaseNetwork) => {trackNetworkSelected(NetworkChangeEvents.NetworkChangePopup, {
+const setNetwork = async (network: BaseNetwork) => {trackNetwork(NetworkChangeEvents.NetworkChangePopup, {
     provider: network.provider,
     network: network.name,
   });

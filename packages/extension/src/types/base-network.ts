@@ -9,6 +9,7 @@ import { CoingeckoPlatform, SignerType, NetworkNames } from '@enkryptcom/types';
 import { Activity } from './activity';
 import { BaseToken } from './base-token';
 import { BNType } from '@/providers/common/types';
+import MassaAPI from '../providers/massa/libs/api';
 
 export interface SubNetworkOptions {
   id: string;
@@ -40,7 +41,8 @@ export interface BaseNetworkOptions {
     | Promise<BitcoinAPI>
     | Promise<KadenaAPI>
     | Promise<SolanaAPI>
-    | Promise<TolarAPI>;
+    | Promise<TolarAPI>
+    | Promise<MassaAPI>;
   customTokens?: boolean;
 }
 
@@ -83,7 +85,8 @@ export abstract class BaseNetwork {
     | Promise<BitcoinAPI>
     | Promise<KadenaAPI>
     | Promise<SolanaAPI>
-    | Promise<TolarAPI>;
+    | Promise<TolarAPI>
+    | Promise<MassaAPI>;
   public customTokens: boolean;
 
   constructor(options: BaseNetworkOptions) {

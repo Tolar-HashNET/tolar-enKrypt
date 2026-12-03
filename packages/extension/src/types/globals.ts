@@ -10,5 +10,6 @@ export interface EnkryptWindow {
   taquin: {
     tolar: any;
   };
+  unisat?: any;
   [key: string]: any;
 }

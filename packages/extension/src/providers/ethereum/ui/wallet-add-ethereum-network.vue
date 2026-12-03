@@ -95,7 +95,7 @@ import { ProviderRequestOptions } from '@/types/provider';
 import WarnIcon from '@/ui/action/icons/send/warning-icon.vue';
 import CustomNetworksState from '@/libs/custom-networks-state';
 import { getCustomError } from '@/libs/error';
-import ethIcon from '../networks/icons/eth.svg';
+import ethIcon from '../networks/icons/eth.webp';
 import {CustomNetworkOptions} from "@/providers/common/types";
 
 const windowPromise = WindowPromiseHandler(1);

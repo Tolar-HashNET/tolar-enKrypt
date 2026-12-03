@@ -24,6 +24,7 @@ import {
   SubscanExtrinsicInfo,
   KadenaRawInfo,
   SOLRawInfo,
+  MassaRawInfo,
 } from './activity';
 import { RpcTxResponse } from "@tolar/web3-plugin-tolar";
 
@@ -35,6 +36,7 @@ export enum ProviderName {
   kadena = 'kadena',
   solana = 'solana',
   tolar = "tolar",
+  massa = 'massa',
 }
 export enum InternalStorageNamespace {
   keyring = 'KeyRing',
@@ -55,6 +57,11 @@ export enum InternalStorageNamespace {
   tokensState = 'TokensState',
   customNetworksState = 'CustomNetworksState',
   rateState = 'RateState',
+  recentlySentAddresses = 'RecentlySentAddresses',
+  updatesState = 'UpdatesState',
+  backupState = 'BackupState',
+  menuState = 'MenuState',
+  bannersState = 'BannersState',
 }
 export enum EnkryptProviderEventMethods {
   persistentEvents = 'PersistentEvents',
@@ -68,6 +75,7 @@ export enum ProviderType {
   kadena,
   solana,
   tolar,
+  massa,
 }
 
 export type SendMessageHandler = (
@@ -145,6 +153,7 @@ export abstract class ProviderAPIInterface {
     | KadenaRawInfo
     | SOLRawInfo
     | RpcTxResponse
+    | MassaRawInfo
     | null
   >;
 }
