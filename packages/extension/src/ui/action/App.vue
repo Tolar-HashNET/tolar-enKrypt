@@ -139,10 +139,13 @@ import {getLatestEnkryptVersion} from '@action/utils/browser';
 import {gt as semverGT} from 'semver';
 import {BuyEventType, NetworkChangeEvents} from '@/libs/metrics/types';
 import {isEqual} from "lodash";
+import { useMenuStore } from './store/menu-store';
 
 const domainState = new DomainState();
 const networksState = new NetworksState();
 const rateState = new RateState();
+const menuStore = useMenuStore();
+menuStore.setIsExpanded(true);
 let updateActiveBalancesTimer: ReturnType<typeof setInterval> | null = null;
 
 const appMenuRef = ref(null);

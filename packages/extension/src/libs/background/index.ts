@@ -11,6 +11,7 @@ import { sendToWindow } from '@/libs/messenger/extension';
 import { ProviderName } from '@/types/provider';
 import Providers from '@/providers';
 import Browser from 'webextension-polyfill';
+import { AUTO_LOCK_TIME, WALLET_WINDOW_PORT } from '@/configs/constants';
 import TabInfo from '@/libs/utils/tab-info';
 import PersistentEvents from '@/libs/persistent-events';
 import DomainState from '@/libs/domain-state';
@@ -36,6 +37,8 @@ class BackgroundHandler {
   #persistentEvents: PersistentEvents;
   #domainState: DomainState;
   #settingsState: SettingsState;
+  #openWindows = 0;
+  #lockTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     this.#keyring = new KeyRingBase();
@@ -52,6 +55,19 @@ class BackgroundHandler {
       [ProviderName.massa]: {},
     };
     this.#providers = Providers;
+    Browser.runtime.onConnect.addListener(port => {
+      if (port.name !== WALLET_WINDOW_PORT) return;
+      this.#openWindows++;
+      clearTimeout(this.#lockTimer);
+      port.onDisconnect.addListener(() => {
+        this.#openWindows = Math.max(0, this.#openWindows - 1);
+        if (this.#openWindows > 0) return;
+        clearTimeout(this.#lockTimer);
+        this.#lockTimer = setTimeout(() => {
+          if (this.#openWindows === 0) this.#keyring.lock();
+        }, AUTO_LOCK_TIME);
+      });
+    });
   }
   async init(): Promise<void> {
     await handlePersistentEvents.bind(this)();

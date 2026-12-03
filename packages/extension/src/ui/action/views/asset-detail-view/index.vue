@@ -41,7 +41,7 @@
 
       <div class="asset-detail-view__token-divider" />
 
-      <div class="asset-detail-view__token-balance" v-if="!isCustomToken">
+      <div class="asset-detail-view__token-balance">
         <h6>Balance</h6>
         <h4>
           {{ token.balancef }} <span>{{ token.symbol.toLowerCase() }}</span>

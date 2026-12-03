@@ -5,8 +5,12 @@ import routes from './routes';
 import * as filters from '@action/utils/filters';
 import Vue3Lottie from 'vue3-lottie';
 import { createPinia } from 'pinia';
+import Browser from 'webextension-polyfill';
+import { WALLET_WINDOW_PORT } from '@/configs/constants';
 
 global.WeakMap = WeakMap;
+
+Browser.runtime.connect({ name: WALLET_WINDOW_PORT });
 
 if (import.meta.env.DEV) {
   globalThis.__ENKRYPT_DEBUG_LOG_CONF__ = import.meta.env.VITE_DEBUG_LOG;
