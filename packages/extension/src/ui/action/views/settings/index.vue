@@ -80,7 +80,7 @@ const resetAction = () => {
 };
 
 const supportAction = () => {
-  window.open('mailto:support@enkrypt.com', '_blank', 'noopener');
+  window.open('mailto:info@tolar.io', '_blank', 'noopener');
 };
 
 const generalAction = () => {

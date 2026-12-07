@@ -121,6 +121,7 @@ import { encodeTransfer } from "@/providers/tolar/libs/erc20";
 import PublicKeyRing from "@/libs/keyring/public-keyring";
 import { TolarNetwork } from "@/providers/tolar/types/tolar-network";
 import TolarAPI from "@/providers/tolar/libs/api";
+import { isValidTolAddress, normalizeTolAddress } from "@/providers/tolar/libs/utils";
 import SendFeeInputAmount from "@/providers/tolar/ui/send-transaction/components/send-fee-input-amount.vue";
 
 const props = defineProps({
@@ -169,9 +170,7 @@ const fieldsValidation = ref({
 const selected: string = route.params.id as string;
 const isLoadingAssets = ref(true);
 
-const isAddress = computed(() => {
-  return addressTo.value.length > 3 && addressTo.value.length < 256;
-});
+const isAddress = computed(() => isValidTolAddress(addressTo.value));
 
 onMounted(() => {
   isLoadingAssets.value = true;
@@ -301,7 +300,7 @@ const inputAddressFrom = (text: string) => {
 };
 
 const inputAddressTo = (text: string) => {
-  addressTo.value = text;
+  addressTo.value = normalizeTolAddress(text);
 };
 
 const toggleSelectContactFrom = (open: boolean) => {

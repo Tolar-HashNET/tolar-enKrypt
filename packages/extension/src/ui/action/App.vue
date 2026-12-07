@@ -135,8 +135,6 @@ import {onClickOutside} from '@vueuse/core';
 import RateState from '@/libs/rate-state';
 import SwapLookingAnimation from '@action/icons/swap/swap-looking-animation.vue';
 import {trackBuyEvents, trackNetwork} from '@/libs/metrics';
-import {getLatestEnkryptVersion} from '@action/utils/browser';
-import {gt as semverGT} from 'semver';
 import {BuyEventType, NetworkChangeEvents} from '@/libs/metrics/types';
 import {isEqual} from "lodash";
 import { useMenuStore } from './store/menu-store';
@@ -251,17 +249,6 @@ onMounted(async () => {const isInitialized = await kr.isInitialized();
         rateState.showPopup().then(show => {
           if (show) {
             rateShow.value = true;
-          } else {
-            getLatestEnkryptVersion().then(version => {
-              if (
-                currentVersion &&
-                version &&
-                semverGT(version, currentVersion)
-              ) {
-                latestVersion.value = version;
-                updateShow.value = true;
-              }
-            });
           }
         });
       }, 2000);

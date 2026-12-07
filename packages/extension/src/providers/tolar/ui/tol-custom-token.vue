@@ -76,6 +76,7 @@ import { TokenType, CustomErc20Token } from "@/libs/tokens-state/types";
 import { AssetsType } from "@/types/provider";
 import { TolarNetwork } from "@/providers/tolar/types/tolar-network";
 import TolarAPI from "@/providers/tolar/libs/api";
+import { isValidTolAddress, normalizeTolAddress } from "@/providers/tolar/libs/utils";
 import { Erc20TokenInfo } from "@/providers/tolar/libs/erc20";
 import CloseIcon from "@/ui/action/icons/common/close-icon.vue";
 import BaseButton from "@action/components/base-button/index.vue";
@@ -103,11 +104,8 @@ const isLoading = ref(false);
 const notFound = ref(false);
 const isFocus = ref(false);
 
-const TOLAR_ADDRESS_LENGTH = 52; // 0x + 50 hex chars
-
 const isValidAddress = computed(() =>
-  contractAddress.value.startsWith("0x54") &&
-  contractAddress.value.length === TOLAR_ADDRESS_LENGTH
+  isValidTolAddress(contractAddress.value)
 );
 
 const formattedBalance = computed(() => {
@@ -118,6 +116,11 @@ const formattedBalance = computed(() => {
 });
 
 watch(contractAddress, async (addr) => {
+  const fixed = normalizeTolAddress(addr);
+  if (fixed !== addr) {
+    contractAddress.value = fixed;
+    return;
+  }
   tokenInfo.value = null;
   notFound.value = false;
   rawBalance.value = "0";

@@ -111,7 +111,7 @@ class BackgroundHandler {
         });
       }
       return {
-        error: JSON.stringify(getCustomError('Enkrypt: not implemented')),
+        error: JSON.stringify(getCustomError('Taquin: not implemented')),
       };
     }
     const tabInfo = TabInfo(await Browser.tabs.get(_tabid));
