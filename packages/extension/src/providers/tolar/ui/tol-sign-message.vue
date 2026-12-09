@@ -64,6 +64,7 @@ import { ProviderRequestOptions } from '@/types/provider';
 import { TolarNetwork } from '../types/tolar-network';
 import { EnkryptAccount } from '@enkryptcom/types';
 import { TolarSigner } from './libs/signer';
+import { utils } from 'web3';
 import { getRTLOLTLOSafeString } from '@/libs/utils/unicode-detection';
 
 const windowPromise = WindowPromiseHandler(3);
@@ -98,6 +99,13 @@ onBeforeMount(async () => {
   type.value = Request.value.params![1];
 });
 
+// prefix makes sure a signed message can never be used as a transaction
+const hashTolarMessage = (msg: string): string => {
+  const bytes = utils.utf8ToBytes(msg);
+  const prefix = utils.utf8ToBytes(`\x19Tolar Signed Message:\n${bytes.length}`);
+  return utils.keccak256(utils.uint8ArrayConcat(prefix, bytes));
+};
+
 const approve = async () => {
   const { Request, Resolve } = await windowPromise;
   const requestMessage = Request.value.params![0] as string;
@@ -106,7 +114,7 @@ const approve = async () => {
   try {
     const signedMessage = await TolarSigner({
       account: account.value,
-      payload: requestMessage,
+      payload: hashTolarMessage(requestMessage),
     });
 
     Resolve.value({result: JSON.stringify(signedMessage)});
