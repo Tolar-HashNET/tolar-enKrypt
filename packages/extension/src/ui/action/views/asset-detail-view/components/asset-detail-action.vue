@@ -3,6 +3,7 @@
     <div class="asset-detail__action-wrap">
       <button
         class="asset-detail__action-item"
+        v-if="BUY_SELL_ENABLED"
         @click="$emit('open:buyAction')"
       >
         <Buy />Buy/Sell
@@ -21,6 +22,7 @@
         <Send />Send
       </router-link>
       <router-link
+        v-if="SWAP_ENABLED"
         class="asset-detail__action-item"
         :to="{
           name: 'swap',
@@ -40,6 +42,7 @@ import Swap from '@action/icons/actions/swap.vue';
 
 import type { AssetsType } from '@/types/provider';
 import { useRoute } from 'vue-router';
+import { BUY_SELL_ENABLED, SWAP_ENABLED } from '@/configs/constants';
 import { PropType } from 'vue';
 const route = useRoute();
 

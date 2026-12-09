@@ -5,9 +5,9 @@ const { version } = packageJson;
 export default {
   homepage_url: 'https://www.tolar.io',
   version,
-  name: 'Taquin: Tolar Wallet',
+  name: 'Taquin: Tolar Web3 Wallet',
   short_name: 'Taquin',
-  description: 'The best Tolar crypto wallet',
+  description: 'Web3 wallet for the Tolar blockchain. Send, receive and manage TOL and tokens, and connect to Tolar dApps.',
   permissions: [
     'storage',
     'unlimitedStorage',

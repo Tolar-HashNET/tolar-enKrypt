@@ -9,6 +9,7 @@
       </button>
       <button
         class="network-activity__action-item"
+        v-if="BUY_SELL_ENABLED"
         @click="$emit('open:buyAction')"
       >
         <Buy />Buy/Sell
@@ -23,6 +24,7 @@
         <Send />Send
       </router-link>
       <router-link
+        v-if="SWAP_ENABLED"
         class="network-activity__action-item"
         :to="{
           name: 'swap',
@@ -41,6 +43,7 @@ import Buy from '@action/icons/actions/buy.vue';
 import Send from '@action/icons/actions/send.vue';
 import Swap from '@action/icons/actions/swap.vue';
 import { useRoute } from 'vue-router';
+import { BUY_SELL_ENABLED, SWAP_ENABLED } from '@/configs/constants';
 const route = useRoute();
 
 defineEmits<{

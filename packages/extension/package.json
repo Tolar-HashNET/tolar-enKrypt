@@ -1,6 +1,6 @@
 {
   "name": "@enkryptcom/extension",
-  "version": "2.0.2",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,7 @@
     "type-check": "vue-tsc --build --force",
     "lint": "eslint . --fix && yarn format",
     "format": "prettier --write src/",
-    "zip": "cd dist; zip -r release.zip *;",
+    "zip": "rm -f release.zip && cd dist && zip -r ../release.zip .",
     "build:chrome": "yarn cross-env BROWSER='chrome' MINIFY='true' vite build",
     "build:firefox": "yarn cross-env BROWSER='firefox' MINIFY='true' vite build && node configs/get-system-info.js",
     "build:opera": "yarn cross-env BROWSER='opera' MINIFY='true' vite build",
